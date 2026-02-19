@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCrypto - Professional Flight Booking with Crypto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <span>SkyCrypto</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">Flights</a>
+                <a href="#">Hotels</a>
+                <a href="#">Car Rental</a>
+                <a href="#">My Bookings</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-crypto"><i class="fab fa-bitcoin"></i> Pay with Crypto</button>
+                <button class="btn-login">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Find Cheapest Flights & Pay with Crypto</h1>
+            <p>Search millions of flights and book securely with Bitcoin, Ethereum, or USDT</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-panel">
+            <div class="trip-type">
+                <button class="trip-btn active" data-type="one-way">One Way</button>
+                <button class="trip-btn" data-type="round">Round Trip</button>
+                <button class="trip-btn" data-type="multi">Multi City</button>
+            </div>
+
+            <div class="search-form">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label><i class="fas fa-plane-departure"></i> From</label>
+                        <input type="text" id="from" placeholder="City or Airport (e.g., Damascus)">
+                        <span class="input-hint">DAM - Damascus International</span>
+                    </div>
+
+                    <button class="swap-btn" onclick="swapLocations()">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-plane-arrival"></i> To</label>
+                        <input type="text" id="to" placeholder="City or Airport (e.g., Istanbul)">
+                        <span class="input-hint">IST - Istanbul Airport</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label><i class="fas fa-calendar"></i> Month</label>
+                        <select id="month">
+                            <option value="">Select Month</option>
+                            <option value="january">January 2026</option>
+                            <option value="february">February 2026</option>
+                            <option value="march">March 2026</option>
+                            <option value="april">April 2026</option>
+                            <option value="may">May 2026</option>
+                            <option value="june" selected>June 2026</option>
+                            <option value="july">July 2026</option>
+                            <option value="august">August 2026</option>
+                            <option value="september">September 2026</option>
+                            <option value="october">October 2026</option>
+                            <option value="november">November 2026</option>
+                            <option value="december">December 2026</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-users"></i> Passengers</label>
+                        <select id="passengers">
+                            <option value="1">1 Passenger</option>
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4">4+ Passengers</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-couch"></i> Class</label>
+                        <select id="class">
+                            <option value="economy">Economy</option>
+                            <option value="business">Business</option>
+                            <option value="first">First Class</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="search-btn" onclick="searchFlights()">
+                    <i class="fas fa-search"></i> Search Flights
+                </button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="plane-loader">
+                    <i class="fas fa-plane"></i>
+                </div>
+                <h3>Searching best prices...</h3>
+                <p>Comparing airlines and crypto rates</p>
+            </div>
+        </div>
+
+        <div id="results" class="results-section hidden">
+            <div class="results-header">
+                <h2><span id="route-display">Damascus → Istanbul</span></h2>
+                <div class="results-filters">
+                    <button class="filter-btn active">Cheapest</button>
+                    <button class="filter-btn">Fastest</button>
+                    <button class="filter-btn">Best Value</button>
+                </div>
+            </div>
+
+            <div id="flights-container" class="flights-list">
+                <!-- Flights will be inserted here -->
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2>Why Book with SkyCrypto?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fab fa-bitcoin"></i>
+                    <h3>Crypto Payments</h3>
+                    <p>Pay securely with Bitcoin, Ethereum, or USDT</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Booking</h3>
+                    <p>Blockchain-verified transactions</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-percentage"></i>
+                    <h3>Best Prices</h3>
+                    <p>Compare prices across all airlines</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Instant Confirmation</h3>
+                    <p>Get your e-ticket in minutes</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="booking-summary">
+                <h2>Complete Your Booking</h2>
+                <div id="selected-flight-details" class="flight-details"></div>
+            </div>
+
+            <div class="crypto-payment-section">
+                <h3><i class="fas fa-wallet"></i> Pay with Cryptocurrency</h3>
+                <p class="payment-note">Select your preferred cryptocurrency for secure payment</p>
+                
+                <div class="crypto-options">
+                    <div class="crypto-card" onclick="selectCrypto('BTC')">
+                        <div class="crypto-icon btc">
+                            <i class="fab fa-bitcoin"></i>
+                        </div>
+                        <div class="crypto-info">
+                            <h4>Bitcoin</h4>
+                            <p class="crypto-price" id="btc-price">0.0045 BTC</p>
+                            <span class="network">Network: Bitcoin</span>
+                        </div>
+                        <div class="crypto-select">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="crypto-card" onclick="selectCrypto('ETH')">
+                        <div class="crypto-icon eth">
+                            <i class="fab fa-ethereum"></i>
+                        </div>
+                        <div class="crypto-info">
+                            <h4>Ethereum</h4>
+                            <p class="crypto-price" id="eth-price">0.085 ETH</p>
+                            <span class="network">Network: ERC-20</span>
+                        </div>
+                        <div class="crypto-select">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="crypto-card" onclick="selectCrypto('USDT')">
+                        <div class="crypto-icon usdt">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="crypto-info">
+                            <h4>USDT</h4>
+                            <p class="crypto-price" id="usdt-price">299.00 USDT</p>
+                            <span class="network">Network: ERC-20 / TRC-20</span>
+                        </div>
+                        <div class="crypto-select">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="pay-btn" onclick="processPayment()">
+                    <i class="fas fa-lock"></i> Complete Payment
+                </button>
+
+                <div id="payment-status" class="payment-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About SkyCrypto</h4>
+                <p>The world's first crypto-native flight booking platform</p>
+            </div>
+            <div class="footer-section">
+                <h4>Supported Cryptos</h4>
+                <p><i class="fab fa-bitcoin"></i> Bitcoin <i class="fab fa-ethereum"></i> Ethereum <i class="fas fa-dollar-sign"></i> USDT</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>support@skycrypto.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SkyCrypto. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
